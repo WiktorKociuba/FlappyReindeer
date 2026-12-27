@@ -18,16 +18,20 @@ var can_restart = false
 @onready var score_label = $UI/ScoreLabel
 @onready var message_label = $UI/MessageLabel
 
-func _read() -> void:
-	pass
+func _ready() -> void:
+	player.died.connect(_on_player_died)
 
 func _process(delta: float) -> void:
 	borders.position.x = player.position.x
+	if player.started and not game_over:
+		message_label.hide()
 	while next_icicle_x < player.position.x + SPAWN_AHEAD:
 		spawn_icicles(next_icicle_x)
 		next_icicle_x += SPACING
-		if icicleList.size() > 0 and icicleList[0].position.x < player.position.x - 1000.0:
-			icicleList.pop_front().queue_free()
+	if icicleList.size() > 0 and icicleList[0].position.x < player.position.x - 1000.0:
+		icicleList.pop_front().queue_free()
+	if can_restart and Input.is_action_just_pressed("ui_accept"):
+		get_tree().reload_current_scene()
 
 func spawn_icicles(x:float) -> void:
 	var icicles = iciclesScene.instantiate()
@@ -39,3 +43,11 @@ func spawn_icicles(x:float) -> void:
 func _on_scored() -> void:
 	score += 1
 	score_label.text = str(score)
+
+func _on_player_died() -> void:
+	game_over = true
+	message_label.text = "ded"
+	message_label.show()
+	await get_tree().create_timer(0.5).timeout
+	can_restart = true
+	get_tree().change_scene_to_file("res://mainMenu.tscn")

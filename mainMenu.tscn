@@ -1,0 +1,113 @@
+[gd_scene format=4 uid="uid://cxg5x5o74dewr"]
+
+[ext_resource type="Texture2D" uid="uid://b0txbasr2f1a3" path="res://icon.svg" id="1_c3jr6"]
+[ext_resource type="Script" uid="uid://s5g6wq08qltc" path="res://main_menu.gd" id="1_hvu0j"]
+[ext_resource type="Texture2D" uid="uid://ygfmxepcfkf3" path="res://sky.png" id="2_hvu0j"]
+[ext_resource type="Texture2D" uid="uid://bl8e5nlubtekf" path="res://cloud1.png" id="3_0ei6b"]
+[ext_resource type="Texture2D" uid="uid://50p0r4noqjg4" path="res://border.png" id="4_rdsan"]
+[ext_resource type="PackedScene" uid="uid://xyea27txugas" path="res://icicles.tscn" id="5_fy5us"]
+[ext_resource type="Texture2D" uid="uid://bjys4bhgtjhpv" path="res://reindeer.png" id="6_o0ref"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qyr6b"]
+texture = ExtResource("1_c3jr6")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_efmur"]
+texture = ExtResource("2_hvu0j")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ltgao"]
+texture = ExtResource("3_0ei6b")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7le7c"]
+texture = ExtResource("4_rdsan")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_gfslc"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_qyr6b")
+sources/2 = SubResource("TileSetAtlasSource_efmur")
+sources/3 = SubResource("TileSetAtlasSource_ltgao")
+sources/5 = SubResource("TileSetAtlasSource_7le7c")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d23al"]
+size = Vector2(57, 105)
+
+[node name="Node2D" type="Node2D" unique_id=450108498]
+script = ExtResource("1_hvu0j")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1563934965]
+position = Vector2(576, 320)
+tile_map_data = PackedByteArray("AAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAAAAwABAAAAAAD//wAAAwAAAAAAAAD/////AgAAAAAAAAAAAP//AgAAAAAAAAAAAP7/AgAAAAAAAAD///7/AgAAAAAAAAD+//7/AgAAAAAAAAD+////AgAAAAAAAAD+/wAAAgAAAAAAAAD+/wEAAgAAAAAAAAABAAEAAgAAAAAAAAABAAAAAwACAAAAAAABAP//AgAAAAAAAAABAP7/AgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD9/wIAAgAAAAAAAAD8/wIAAgAAAAAAAAD7/wIAAgAAAAAAAAD6/wIAAgAAAAAAAAD5/wIAAgAAAAAAAAD4/wIAAgAAAAAAAAD3/wIAAgAAAAAAAAAAAAIAAgAAAAAAAAABAAIAAgAAAAAAAAACAAIAAgAAAAAAAAADAAIAAwAAAAAAAAAEAAIAAwABAAAAAAAFAAIAAwACAAAAAAAGAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAgAAAAAAAAAIAAMAAgAAAAAAAAAIAAQABQAAAAAAAAAIAAEAAgAAAAAAAAAIAAAAAgAAAAAAAAAIAP//AgAAAAAAAAAIAP7/AgAAAAAAAAAIAP3/AgAAAAAAAAAIAPz/AgAAAAAAAAAHAPz/AgAAAAAAAAAGAPz/AgAAAAAAAAAEAPz/AgAAAAAAAAAFAPz/AgAAAAAAAAADAPz/AgAAAAAAAAACAPz/AgAAAAAAAAABAPz/AwACAAAAAAAAAPz/AwABAAAAAAD///z/AwAAAAAAAAD+//z/AgAAAAAAAAD9//z/AgAAAAAAAAD8//z/AgAAAAAAAAD7//z/AgAAAAAAAAD6//z/AwACAAAAAAD5//z/AwABAAAAAAD4//z/AwAAAAAAAAD3//z/AgAAAAAAAAD3//3/AgAAAAAAAAD4//3/AgAAAAAAAAD4//7/AgAAAAAAAAD4////AwABAAAAAAD3////AwAAAAAAAAD3//7/AgAAAAAAAAD3/wAAAgAAAAAAAAD3/wEAAgAAAAAAAAD3/wMAAgAAAAAAAAD3/wQABQAAAAAAAAD4/wMAAgAAAAAAAAD5/wMAAgAAAAAAAAD6/wMAAgAAAAAAAAD7/wMAAgAAAAAAAAD8/wMAAgAAAAAAAAD9/wMAAwAAAAAAAAD+/wMAAwABAAAAAAD//wMAAwACAAAAAAAAAAMAAgAAAAAAAAABAAMAAgAAAAAAAAACAAMAAgAAAAAAAAADAAMAAgAAAAAAAAAEAAMAAgAAAAAAAAAFAAMAAgAAAAAAAAAGAAMAAgAAAAAAAAAGAAQABQAAAAAAAAAHAAQABQAAAAAAAAAHAAMAAgAAAAAAAAAFAAQABQAAAAAAAAAEAAQABQAAAAAAAAADAAQABQAAAAAAAAACAAQABQAAAAAAAAABAAQABQAAAAAAAAAAAAQABQAAAAAAAAD//wQABQAAAAAAAAD+/wQABQAAAAAAAAD9/wQABQAAAAAAAAD8/wQABQAAAAAAAAD7/wQABQAAAAAAAAD6/wQABQAAAAAAAAD5/wQABQAAAAAAAAD4/wQABQAAAAAAAAD3//v/BQAAAAAAACAIAPv/BQAAAAAAACD9/wAAAgAAAAAAAAD9////AgAAAAAAAAD9//7/AwACAAAAAAD9//3/AgAAAAAAAAD8//3/AgAAAAAAAAD7//3/AgAAAAAAAAD6//3/AgAAAAAAAAD5//3/AgAAAAAAAAD5//7/AgAAAAAAAAD5////AwACAAAAAAD5/wAAAgAAAAAAAAD4/wAAAgAAAAAAAAD4/wEAAgAAAAAAAAD5/wEAAwAAAAAAAAD6/wEAAwABAAAAAAD6/wAAAgAAAAAAAAD6////AgAAAAAAAAD6//7/AgAAAAAAAAD7//7/AwAAAAAAAAD7////AgAAAAAAAAD7/wAAAgAAAAAAAAD7/wEAAwACAAAAAAD8/wEAAgAAAAAAAAD8/wAAAgAAAAAAAAD8////AgAAAAAAAAD8//7/AwABAAAAAAD9/wEAAgAAAAAAAAD+//3/AgAAAAAAAAD///3/AgAAAAAAAAAAAP3/AgAAAAAAAAABAP3/AgAAAAAAAAACAP3/AgAAAAAAAAACAP7/AgAAAAAAAAACAP//AgAAAAAAAAACAAAAAgAAAAAAAAACAAEAAgAAAAAAAAADAAEAAgAAAAAAAAADAAAAAgAAAAAAAAADAP//AgAAAAAAAAADAP7/AgAAAAAAAAADAP3/AwAAAAAAAAAEAP3/AwABAAAAAAAEAP7/AgAAAAAAAAAEAP//AgAAAAAAAAAEAAAAAgAAAAAAAAAEAAEAAgAAAAAAAAAFAAEAAgAAAAAAAAAFAAAAAwAAAAAAAAAFAP//AgAAAAAAAAAFAP7/AgAAAAAAAAAFAP3/AwACAAAAAAAGAP3/AgAAAAAAAAAGAP7/AgAAAAAAAAAGAP//AgAAAAAAAAAGAAAAAwABAAAAAAAGAAEAAgAAAAAAAAAHAAEAAgAAAAAAAAAHAAAAAwACAAAAAAAHAP//AgAAAAAAAAAHAP7/AgAAAAAAAAAHAP3/AgAAAAAAAAD9//v/BQAAAAAAACD8//v/BQAAAAAAACD7//v/BQAAAAAAACD6//v/BQAAAAAAACD5//v/BQAAAAAAACD4//v/BQAAAAAAACD+//v/BQAAAAAAACD///v/BQAAAAAAACAAAPv/BQAAAAAAACABAPv/BQAAAAAAACACAPv/BQAAAAAAACADAPv/BQAAAAAAACAEAPv/BQAAAAAAACAFAPv/BQAAAAAAACAGAPv/BQAAAAAAACAHAPv/BQAAAAAAACA=")
+tile_set = SubResource("TileSet_gfslc")
+
+[node name="Icicles" parent="." unique_id=1850311913 instance=ExtResource("5_fy5us")]
+position = Vector2(370, 726)
+
+[node name="Icicles2" parent="." unique_id=634668216 instance=ExtResource("5_fy5us")]
+position = Vector2(1004, 483)
+
+[node name="Icicles3" parent="." unique_id=65331989 instance=ExtResource("5_fy5us")]
+position = Vector2(687, 595)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1864130744]
+position = Vector2(217, 441)
+rotation = -0.17453292
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1669840958]
+position = Vector2(21.5, -17.5)
+shape = SubResource("RectangleShape2D_d23al")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1470004735]
+position = Vector2(9, -1)
+scale = Vector2(5.1875005, 5.1875005)
+texture = ExtResource("6_o0ref")
+
+[node name="Camera2D" type="Camera2D" parent="Player/Sprite2D" unique_id=506894423]
+position = Vector2(70.46889, -10.760875)
+limit_enabled = false
+limit_top = -320
+limit_bottom = 320
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2066932674]
+
+[node name="Play" type="Button" parent="CanvasLayer" unique_id=1476094594]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.5
+offset_top = -15.5
+offset_right = 20.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Play"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=307191616]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -62.5
+offset_top = 100.0
+offset_right = 62.5
+offset_bottom = 123.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Flappy Reindeer"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/Play" to="." method="_on_play_pressed"]
